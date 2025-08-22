@@ -1,0 +1,76 @@
+@model netdemoTarea5_JFVG.Models.Planta
+@{
+    ViewData["Title"] = Model.Nombre;
+}
+
+<style>
+  body {
+    background: linear-gradient(to bottom right, #e8f5e9, #c8e6c9);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2e4630;
+    min-height: 100vh;
+    background-attachment: fixed;
+  }
+
+  h1, h2, h5 {
+    color: #1b5e20;
+  }
+
+  .table {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .table thead {
+    background-color: #388e3c !important;
+    color: white;
+  }
+
+  .card, .shadow {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+  }
+
+  .btn-primary {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+  }
+
+  .btn-primary:hover {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+  }
+</style>
+
+
+<div class="container">
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-md-5">
+      <img src="@(string.IsNullOrWhiteSpace(Model.ImagenUrl) ? "/img/placeholder-plant.png" : Model.ImagenUrl)"
+           class="img-fluid rounded shadow"
+           alt="Foto de @Model.Nombre" />
+    </div>
+    <div class="col-12 col-md-7">
+      <h2 class="mb-3">@Model.Nombre</h2>
+
+      <dl class="row">
+        <dt class="col-sm-4">Especie</dt>
+        <dd class="col-sm-8">@Model.Especie</dd>
+
+        <dt class="col-sm-4">Origen</dt>
+        <dd class="col-sm-8">@Model.Origen</dd>
+
+        <dt class="col-sm-4">Altura máx.</dt>
+        <dd class="col-sm-8">@((Model.AlturaMaxima?.ToString("0.##") ?? "-") + " m")</dd>
+      </dl>
+
+      <h5>Descripción / Notas</h5>
+      <p class="lead" style="white-space:pre-wrap">@Model.Notas</p>
+
+      <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+      </div>
+    </div>
+  </div>
+</div>
